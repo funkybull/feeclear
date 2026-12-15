@@ -244,7 +244,7 @@ footer .copy{font-size:14px}
   </details>
   <details>
    <summary>Privacy</summary>
-   <p>This page doesn't ask for your name or contact details, and the numbers and checkmarks you enter aren't sent to us. They're saved only in your own browser so they're still there next time. The page loads fonts from Google Fonts, which can see your IP address, as any website can.</p>
+   <p>This page doesn't ask for your name or contact details, and the numbers and checkmarks you enter aren't sent to us. They're saved only in your own browser so they're still there next time. The page loads fonts from Google Fonts, which can see your IP address, as any website can. To count visits, the site uses Cloudflare Web Analytics, which doesn't use cookies, doesn't track you across other sites and doesn't record the numbers you enter. It only collects basic visit information, such as the page viewed, the referring site and your browser and country.</p>
    <button class="copy" id="clearData" type="button">Clear my saved inputs</button>
   </details>
   <details>
@@ -324,5 +324,6 @@ $('stRows').innerHTML=ST.map(([s,v])=>`<div class="row"><span>${s}</span><div cl
 calc();
 }
 </script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "53e4d45794e949b48c606a3d38d59750"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
