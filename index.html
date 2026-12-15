@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeeClear commission calculator</title>
+<meta name="claude:search" content="A real estate commission calculator website for home buyers and sellers. Enter a home price and agent fee rates to see what each side pays, what negotiating saves, and how a fee built into the price grows over a 30-year mortgage. Also includes agent interview questions, negotiation scripts, a before-you-sign checklist and average commission rates by state, with terms of use, privacy notes and sources, in a bright sky-blue and orange design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#4fb3e8,#123a5c);--bg:light-dark(#ffffff,#0b1726);--card:light-dark(#ffffff,#10223a);--ink:light-dark(#10223a,#eaf3fb);--soft:light-dark(#4a5d75,#a9bdd1);--line:light-dark(#dbe6ef,#24405e);--tint:light-dark(#eef7fd,#0f2133);--or:#ff7a1a;--orInk:light-dark(#c2560a,#ff9a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.2}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+p{max-width:68ch}.muted{color:var(--soft)}.note{font-size:13px;color:var(--soft)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--sky);padding:14px max(5vw,16px);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font:700 22px Outfit,sans-serif;color:light-dark(#10223a,#fff);margin-right:auto}
+nav b span{color:var(--or)}
+nav a{text-decoration:none;font-weight:500;color:light-dark(#10223a,#dbeaf7);font-size:15px;padding:10px 0}
+nav a:hover{text-decoration:underline}
+</style>
+<nav aria-label="Main">
+  <b>Fee<span>Clear</span></b>
+  <a href="#calc">Calculator</a><a href="#ask">Questions</a><a href="#scripts">Scripts</a><a href="#sign">Before you sign</a><a href="#rates">Rates by state</a>
+</nav>
+
+<style>
+.hero{background:var(--sky);padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px);color:light-dark(#10223a,#fff)}
+.hero .lead{font-size:18px;color:light-dark(#10223a,#d7e8f6)}
+.big{font:700 clamp(40px,6vw,64px)/1 Outfit,sans-serif;color:light-dark(#10223a,#fff);margin:18px 0 4px}
+.panel{background:var(--card);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 18px 40px -20px rgba(16,34,58,.45)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,select{width:100%;font:16px Inter,sans-serif;padding:11px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{border-color:var(--or);outline:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 90px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bars{margin:18px 0 6px;display:flex;height:46px;border-radius:10px;overflow:hidden;background:var(--tint)}
+.bars div{display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.out div{background:var(--tint);border-radius:12px;padding:12px}
+.out span{display:block;font-size:13px;color:var(--soft)}
+.out strong{font:600 22px Outfit,sans-serif}
+.save{margin-top:14px;border-radius:12px;padding:14px 16px;background:light-dark(#fff1e6,#2a1a0c);border:1.5px solid var(--or)}
+.save strong{color:var(--orInk);font:700 26px Outfit,sans-serif}
+input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="calc">
+ <div class="wrap">
+  <div>
+   <h1>See what your agents really cost before you sign.</h1>
+   <p class="lead">Agent fees are one of the most common complaints from buyers and sellers, and most people never ask for a lower one. Put in your numbers and see the dollars.</p>
+   <div class="big" id="heroTotal"></div>
+   <p class="lead" id="heroLine" style="margin-top:0"></p>
+   <p class="note" style="color:light-dark(#10223a,#bcd6ea)">Estimates only. Default rates are 2026 national averages from a FastExpert survey of 682 agents: 3.01% listing, 2.84% buyer's agent. The $450,000 price is an example. Your agents' fees may be different.</p>
+  </div>
+  <div class="panel" role="form" aria-label="Commission calculator">
+   <div class="grid2">
+    <div><label for="price">Home price ($)</label><input id="price" inputmode="numeric" value="450,000"></div>
+    <div><label for="rate">Mortgage rate (%)</label><input id="rate" type="number" step="0.05" value="6.25"></div>
+    <div><label for="list">Listing agent fee (%)</label><input id="list" type="number" step="0.05" value="3.01"></div>
+    <div><label for="buy">Buyer's agent fee (%)</label><input id="buy" type="number" step="0.05" value="2.84"></div>
+   </div>
+   <label style="margin-top:14px" id="whoLbl">Who pays the buyer's agent?</label>
+   <div class="seg" id="who" role="group" aria-labelledby="whoLbl">
+    <button data-v="seller" aria-pressed="true">Seller</button><button data-v="split" aria-pressed="false">Split 50/50</button><button data-v="buyer" aria-pressed="false">Buyer</button>
+   </div>
+   <div class="bars" id="bars" aria-hidden="true"></div>
+   <div class="out">
+    <div><span>Seller pays agents</span><strong id="oSeller"></strong></div>
+    <div><span>Buyer pays in cash</span><strong id="oBuyer"></strong></div>
+    <div><span>Price minus agent fees</span><strong id="oNet"></strong></div>
+   </div>
+   <p class="note" style="margin:8px 0 0">Doesn't include your mortgage payoff, taxes, title, escrow or other closing costs.</p>
+   <div class="save">
+    <label for="cut">If each fee were negotiated down by <span id="cutLbl"></span> points</label>
+    <input id="cut" type="range" min="0" max="1.5" step="0.25" value="0.5">
+    <div>Savings: <strong id="oSave"></strong> <span class="muted" id="oSaveSplit"></span></div>
+   </div>
+   <p class="note" id="finNote" style="margin-bottom:0"></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.hidden h2{max-width:22ch}
+.rows{display:grid;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7em;gap:12px;align-items:center}
+.track{background:var(--tint);border-radius:8px;height:30px;overflow:hidden}
+.fill{height:100%;background:var(--sky);border-radius:8px}
+.fill.o{background:var(--or)}
+.row b{font:600 18px Outfit,sans-serif;text-align:right}
+@media(max-width:520px){.row{grid-template-columns:5.5em minmax(0,1fr) 5.5em}}
+</style>
+<section class="band hidden">
+ <div class="wrap">
+  <h2>A fee built into the price can cost more than its sticker.</h2>
+  <p class="muted">When the seller pays the buyer's agent, some or all of that cost may show up in the price, and then the buyer borrows it. Experts disagree on how much. Most loan programs currently don't let buyers roll an agent fee into a mortgage, so a buyer who pays directly usually needs that money in cash. Ask your lender, because rules can change. Here's the buyer's-agent fee on your price both ways, assuming all of it ends up in the price.</p>
+  <div class="rows" id="finRows"></div>
+ </div>
+</section>
+
+<style>
+.alt{background:var(--tint)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:10px}
+ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.copy:hover{background:var(--ink);color:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="ask">
+ <div class="wrap">
+  <h2>Interview at least three agents. Ask every one the same questions.</h2>
+  <p class="muted">The answers tell you what you're paying for, and having two other quotes gives you room to negotiate.</p>
+  <div class="cols" id="qCols"></div>
+ </div>
+</section>
+
+<style>
+.scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.sc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.sc blockquote{margin:6px 0 16px;font-size:17px;flex:1}
+@media(max-width:900px){.scripts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="scripts">
+ <div class="wrap">
+  <h2>Asking is the hard part. Here's what to say.</h2>
+  <p class="muted">In a LendingTree survey, only about 31% of buyers and sellers tried to negotiate their agent's fee. About 64% of the people who asked got it lowered. Use these as starting points, and only say what's true for you.</p>
+  <div class="scripts" id="scList"></div>
+ </div>
+</section>
+
+<style>
+.ck{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.ck label{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;min-height:44px;cursor:pointer;margin:0}
+.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--or)}
+.prog{font:600 18px Outfit,sans-serif}
+@media(max-width:760px){.ck{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="sign">
+ <div class="wrap">
+  <div class="head"><h2 style="margin:0">Before you sign an agent agreement</h2><span class="prog" id="ckProg"></span></div>
+  <p class="muted">Buyers working with an agent usually sign a written agreement before touring homes, and sellers sign a listing agreement. Check each item off as you go. Your checks are saved only in this browser.</p>
+  <ul class="ck" id="ckList"></ul>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border-top:4px solid var(--ink)}
+.steps div{padding:16px 16px 0 0}
+.steps b{display:block;font:600 18px Outfit,sans-serif;margin-bottom:6px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Who pays whom after the 2024 settlement</h2>
+  <div class="steps">
+   <div><b>The old way</b><p>The seller often paid one total fee, commonly 5% to 6%, and the listing agent shared it with the buyer's agent. Offers of pay to the buyer's agent were posted on the MLS.</p></div>
+   <div><b>What changed</b><p>Under NAR's 2024 settlement, starting August 17, 2024, those offers can't appear on NAR-affiliated MLS listings, and buyers working with an NAR member sign a written agreement before touring.</p></div>
+   <div><b>What didn't</b><p>Sellers can still offer to pay the buyer's agent, and most do. About 86% of agents in a fall 2026 FastExpert survey said the seller usually pays.</p></div>
+   <div><b>What that means for you</b><p>Commission rates aren't set by law and can be negotiated. Who pays the buyer's agent is part of the deal, so get it in writing.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.rates{background:#10223a;color:#eaf3fb}
+.rates .muted{color:#a9bdd1}
+.rates .track{background:#1c3657}
+.rates .fill{background:#4fb3e8}
+.rates .fill.o{background:var(--or)}
+</style>
+<section class="band rates" id="rates">
+ <div class="wrap">
+  <h2>Oregon sits near the bottom on total commission.</h2>
+  <p class="muted">Average total commission (listing plus buyer's agent) in states with at least 10 agent responses. Source: FastExpert agent survey, Sept.–Oct. 2026, via Real Estate News. National average about 5.84%.</p>
+  <div class="rows" id="stRows"></div>
+ </div>
+</section>
+
+<style>
+footer{padding:28px max(5vw,16px) 40px;background:var(--bg);border-top:1px solid var(--line)}
+footer p{font-size:14px;color:var(--soft);max-width:90ch}
+</style>
+<style>
+footer details{margin:10px 0;max-width:90ch}
+footer summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+footer ul{font-size:14px;color:var(--soft);padding-left:1.2em}
+footer .copy{font-size:14px}
+</style>
+<footer>
+ <div class="wrap">
+  <p><b style="color:var(--ink)">FeeClear</b> is a free general education tool. It is not legal, financial, tax or real estate advice. FeeClear is not a real estate brokerage, doesn't represent buyers or sellers, doesn't recommend or refer agents, and isn't affiliated with the National Association of Realtors, any MLS or any brokerage. Every result is an estimate based on the numbers you enter. Before you sign an agreement or make a decision, check with a licensed real estate broker, a lender or an attorney.</p>
+  <details>
+   <summary>Terms of use</summary>
+   <p>By using this site you agree that it is provided "as is" for general information, without any warranty that it is accurate, complete or current. Laws, lending rules and market rates change, and figures here may be out of date. You're responsible for your own decisions. To the fullest extent the law allows, FeeClear and its owner aren't liable for any loss that comes from using or relying on this site. Using this site doesn't create any agent, broker, attorney or advisor relationship.</p>
+  </details>
+  <details>
+   <summary>Privacy</summary>
+   <p>This page doesn't ask for your name or contact details, and the numbers and checkmarks you enter aren't sent to us. They're saved only in your own browser so they're still there next time. The page loads fonts from Google Fonts, which can see your IP address, as any website can.</p>
+   <button class="copy" id="clearData" type="button">Clear my saved inputs</button>
+  </details>
+  <details>
+   <summary>Sources</summary>
+   <ul>
+    <li>Average commission rates and who pays the buyer's agent: FastExpert agent survey, Sept.–Oct. 2026, reported by <a href="https://www.realestatenews.com/2026/11/30/nearly-9-in-10-sellers-still-paying-buyer-agent-commissions">Real Estate News</a>.</li>
+    <li>Share who negotiated and succeeded: <a href="https://lendingtree.com/home/mortgage/real-estate-survey">LendingTree survey</a>.</li>
+    <li>Settlement rule changes: <a href="https://finance.yahoo.com/personal-finance/mortgages/article/nar-settlement-182020981.html">Yahoo Finance</a> and <a href="https://theclose.com/nearly-two-years-after-the-nar-settlement-compensation-hasnt-changed-much/">The Close</a>.</li>
+    <li>Agent fees and mortgage financing: <a href="https://www.nar.realtor/the-facts/consumer-guide-mortgages-and-financing">NAR consumer guide</a>.</li>
+    <li>Oregon disclosed limited agency: <a href="https://www.oregon.gov/rea/newsroom/pages/2026_oren-j/when-one-brokerage-represents-both-sides.aspx">Oregon Real Estate Agency</a>.</li>
+   </ul>
+  </details>
+  <p>Questions or corrections: <a href="mailto:hello@getfeeclear.com">hello@getfeeclear.com</a></p>
+  <p>Last updated December 15, 2026.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=s=>parseFloat(String(s).replace(/[^0-9.]/g,''))||0;
+let who='seller';
+const KEY='feeclear-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+['price','rate','list','buy','cut'].forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]});
+if(saved.who)who=saved.who;
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({price:$('price').value,rate:$('rate').value,list:$('list').value,buy:$('buy').value,cut:$('cut').value,who,ck:saved.ck||{}}))}catch(e){}};
+
+const total30=(a,r)=>{const i=r/100/12,n=360;return i? a*i/(1-(1+i)**-n)*n : a};
+
+function calc(){
+ const p=num($('price').value),L=num($('list').value),B=num($('buy').value),r=num($('rate').value),cut=num($('cut').value);
+ const la=p*L/100,ba=p*B/100,tot=la+ba;
+ const share=who==='seller'?1:who==='split'?.5:0;
+ const sellerPays=la+ba*share,buyerPays=ba*(1-share);
+ $('heroTotal').textContent=usd(tot);
+ $('heroLine').textContent=`in total agent fees on a ${usd(p)} home. That's ${(L+B).toFixed(2)}% of the price.`;
+ const lw=tot?la/tot*100:50;
+ $('bars').innerHTML=`<div style="width:${lw}%;background:#10223a">Listing ${usd(la)}</div><div style="width:${100-lw}%;background:#ff7a1a;color:#10223a">Buyer's agent ${usd(ba)}</div>`;
+ $('oSeller').textContent=usd(sellerPays);$('oBuyer').textContent=usd(buyerPays);$('oNet').textContent=usd(p-sellerPays);
+ $('cutLbl').textContent=cut.toFixed(2);
+ const sv=p*Math.min(cut,L)/100+p*Math.min(cut,B)/100;
+ $('oSave').textContent=usd(sv);
+ $('oSaveSplit').textContent=`(${usd(p*Math.min(cut,L)/100)} per side)`;
+ $('finNote').textContent=buyerPays>0?`Most loan programs currently don't let buyers finance an agent fee into the mortgage, so you may need about ${usd(buyerPays)} in cash at closing on top of your down payment. Confirm with your lender.`:`In this scenario the seller covers the buyer's agent. Most loan programs currently don't let buyers finance that fee themselves.`;
+ const fin=total30(ba,r),max=Math.max(fin,ba)||1;
+ $('finRows').innerHTML=[['Paid in cash',ba,''],[`In the price, 30 yrs at ${r}%`,fin,'o']].map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill ${c}" style="width:${v/max*100}%"></div></div><b>${usd(v)}</b></div>`).join('');
+ document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===who));
+ store();
+}
+['price','rate','list','buy','cut'].forEach(k=>$(k).addEventListener('input',calc));
+$('price').addEventListener('blur',()=>{$('price').value=num($('price').value).toLocaleString('en-US')});
+$('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b){who=b.dataset.v;calc()}});
+
+const Q={'For sellers (listing agent)':['What is your fee, and is any part of it negotiable?','Does your fee include paying a buyer\'s agent, or is that separate?','If the buyer has no agent, does your fee go down?','Which comparable sales support the price you suggest?','What will you do to market my home, specifically?','How long is the listing agreement, and how do I cancel it?','How often will I hear from you, and how?'],'For buyers (buyer\'s agent)':['What is your fee, as a percent or a flat amount?','If the seller offers less than your fee, who pays the difference?','If the seller offers more, do I get the extra back?','Can you take a smaller fee if I do some of the work myself?','How long does our agreement last, and how do I end it?','Does the agreement cover one home, an area, or every home I see?','Will you show me homes that don\'t offer to pay you?']};
+$('qCols').innerHTML=Object.entries(Q).map(([h,qs],i)=>`<div><div class="head"><h3 style="margin:0">${h}</h3><button class="copy" data-i="${i}">Copy list</button></div><ol class="q">${qs.map(q=>`<li>${q}</li>`).join('')}</ol></div>`).join('');
+const copy=(btn,text)=>{const done=()=>{const t=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=t,1500)};try{navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Select and copy the text'})}catch(e){btn.textContent='Select and copy the text'}};
+$('qCols').addEventListener('click',e=>{const b=e.target.closest('.copy');if(b){const [h,qs]=Object.entries(Q)[b.dataset.i];copy(b,h+'\n'+qs.map((q,j)=>`${j+1}. ${q}`).join('\n'))}});
+
+const S=[['Asking for a lower rate','"I\'m comparing a few agents, and I like how you work. Is there any flexibility on your fee?"'],['Trading services for a lower fee','"I\'m happy to handle the open houses and some of the paperwork myself. What would your fee be if I did?"'],['Setting a cap','"I\'d like your fee written as a flat amount, or capped at a set dollar figure, so it doesn\'t rise with the price."']];
+$('scList').innerHTML=S.map(([h,t],i)=>`<div class="sc"><h3>${h}</h3><blockquote>${t}</blockquote><button class="copy" data-i="${i}">Copy script</button></div>`).join('');
+$('scList').addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)copy(b,S[b.dataset.i][1].replace(/"/g,''))});
+
+const C=['The fee is written as an exact percent or dollar amount','It says who pays the buyer\'s agent, and how much','You know what happens if the seller pays less than the agreed fee','The end date is clear, and it isn\'t longer than you want','You know how to cancel, and whether a fee applies if you do','It lists the services the agent will provide','You know whether the agent or brokerage might represent both sides. In Oregon this is called disclosed limited agency and needs a separate written agreement','You compared it against at least two other agents','You asked for a lower fee or a cap at least once','A licensed professional answered any questions before you signed'];
+const ck=saved.ck||{};
+const drawCk=()=>{$('ckList').innerHTML=C.map((t,i)=>`<li><label><input type="checkbox" id="ck${i}" ${ck[i]?'checked':''}><span>${t}</span></label></li>`).join('');prog()};
+const prog=()=>{$('ckProg').textContent=`${Object.values(ck).filter(Boolean).length} of ${C.length} done`};
+$('ckList').addEventListener('change',e=>{const i=e.target.id.slice(2);ck[i]=e.target.checked;saved.ck=ck;prog();store()});
+drawCk();
+$('clearData').addEventListener('click',e=>{try{localStorage.removeItem(KEY)}catch(x){}for(const k in ck)delete ck[k];saved={};drawCk();e.target.textContent='Cleared. Reload to reset the calculator.'});
+
+const ST=[['Ohio',6.57],['Missouri',6.45],['Michigan',6.28],['National average',5.84],['Oregon',5.40],['Massachusetts',5.34],['California',5.32],['Connecticut',5.32]];
+$('stRows').innerHTML=ST.map(([s,v])=>`<div class="row"><span>${s}</span><div class="track"><div class="fill ${s==='Oregon'?'o':''}" style="width:${v/7*100}%"></div></div><b>${v.toFixed(2)}%</b></div>`).join('');
+
+calc();
+}
+</script>
+</body>
+</html>
