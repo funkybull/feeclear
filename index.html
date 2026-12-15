@@ -261,9 +261,9 @@ function calc(){
  $('bars').innerHTML=`<div style="width:${lw}%;background:#10223a">Listing ${usd(la)}</div><div style="width:${100-lw}%;background:#ff7a1a;color:#10223a">Buyer's agent ${usd(ba)}</div>`;
  $('oSeller').textContent=usd(sellerPays);$('oBuyer').textContent=usd(buyerPays);$('oNet').textContent=usd(p-sellerPays);
  $('cutLbl').textContent=cut.toFixed(2);
- const sv=p*Math.min(cut,L)/100+p*Math.min(cut,B)/100;
- $('oSave').textContent=usd(sv);
- $('oSaveSplit').textContent=`(${usd(p*Math.min(cut,L)/100)} per side)`;
+ const sL=p*Math.min(cut,L)/100,sB=p*Math.min(cut,B)/100;
+ $('oSave').textContent=usd(sL+sB);
+ $('oSaveSplit').textContent=`(listing ${usd(sL)} + buyer's agent ${usd(sB)})`;
  $('finNote').textContent=buyerPays>0?`Most loan programs currently don't let buyers finance an agent fee into the mortgage, so you may need about ${usd(buyerPays)} in cash at closing on top of your down payment. Confirm with your lender.`:`In this scenario the seller covers the buyer's agent. Most loan programs currently don't let buyers finance that fee themselves.`;
  const fin=total30(ba,r),max=Math.max(fin,ba)||1;
  $('finRows').innerHTML=[['Paid in cash',ba,''],[`In the price, 30 yrs at ${r}%`,fin,'o']].map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill ${c}" style="width:${v/max*100}%"></div></div><b>${usd(v)}</b></div>`).join('');
