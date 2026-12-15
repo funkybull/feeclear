@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FeeClear commission calculator</title>
-<meta name="claude:search" content="A real estate commission calculator website for home buyers and sellers. Enter a home price and agent fee rates to see what each side pays, what negotiating saves, and how a fee built into the price grows over a 30-year mortgage. Also includes agent interview questions, negotiation scripts, a before-you-sign checklist and average commission rates by state, with terms of use, privacy notes and sources, in a bright sky-blue and orange design.">
+<meta name="claude:search" content="A real estate commission calculator website for home buyers and sellers. Enter a home price and agent fee rates to see what each side pays, what negotiating saves, and how a fee built into the price grows over a 30-year mortgage. Also includes agent interview questions, negotiation scripts, a before-you-sign checklist and average commission rates by state, a note that the site takes no referral fees, plus terms of use, privacy notes and sources, in a bright sky-blue and orange design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +37,7 @@ nav a:hover{text-decoration:underline}
   <b>Fee<span>Clear</span></b>
   <a href="#calc">Calculator</a><a href="#ask">Questions</a><a href="#scripts">Scripts</a><a href="#sign">Before you sign</a><a href="#rates">Rates by state</a>
 </nav>
+<main>
 
 <style>
 .hero{background:var(--sky);padding-top:8px}
@@ -71,12 +72,12 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
    <p class="lead">Agent fees are one of the most common complaints from buyers and sellers, and most people never ask for a lower one. Put in your numbers and see the dollars.</p>
    <div class="big" id="heroTotal"></div>
    <p class="lead" id="heroLine" style="margin-top:0"></p>
-   <p class="note" style="color:light-dark(#10223a,#bcd6ea)">Estimates only. Default rates are 2026 national averages from a FastExpert survey of 682 agents: 3.01% listing, 2.84% buyer's agent. The $450,000 price is an example. Your agents' fees may be different.</p>
+   <p class="note" style="color:light-dark(#10223a,#bcd6ea)">Estimates only. Default rates are 2026 national averages from a FastExpert survey of 682 agents: 3.01% listing, 2.84% buyer's agent. The $450,000 price is an example, and the 7.25% mortgage rate is close to the national average in December 2026. Your agents' fees may be different.</p>
   </div>
   <div class="panel" role="form" aria-label="Commission calculator">
    <div class="grid2">
     <div><label for="price">Home price ($)</label><input id="price" inputmode="numeric" value="450,000"></div>
-    <div><label for="rate">Mortgage rate (%)</label><input id="rate" type="number" step="0.05" value="6.25"></div>
+    <div><label for="rate">Mortgage rate (%)</label><input id="rate" type="number" step="0.05" value="7.25"></div>
     <div><label for="list">Listing agent fee (%)</label><input id="list" type="number" step="0.05" value="3.01"></div>
     <div><label for="buy">Buyer's agent fee (%)</label><input id="buy" type="number" step="0.05" value="2.84"></div>
    </div>
@@ -98,6 +99,19 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
    </div>
    <p class="note" id="finNote" style="margin-bottom:0"></p>
   </div>
+ </div>
+</section>
+
+<style>
+.indep{background:var(--ink);color:var(--bg);padding-block:22px}
+.indep .wrap{display:flex;gap:12px 28px;align-items:baseline;flex-wrap:wrap}
+.indep h2{font-size:clamp(22px,2.6vw,28px);margin:0;color:light-dark(#ff8a33,#a84500)}
+.indep p{margin:0;flex:1 1 420px}
+</style>
+<section class="band indep" aria-labelledby="indepH">
+ <div class="wrap">
+  <h2 id="indepH">No referral fees, ever.</h2>
+  <p>Many agent-matching sites earn a referral fee, often a share of the agent's commission, when you hire someone they recommend. FeeClear takes no referral fees and no cut of any deal, so we have no reason to steer you toward any agent or any rate.</p>
  </div>
 </section>
 
@@ -145,7 +159,7 @@ ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
 <section class="band" id="scripts">
  <div class="wrap">
   <h2>Asking is the hard part. Here's what to say.</h2>
-  <p class="muted">In a LendingTree survey, only about 31% of buyers and sellers tried to negotiate their agent's fee. About 64% of the people who asked got it lowered. Use these as starting points, and only say what's true for you.</p>
+  <p class="muted">In a January 2024 LendingTree survey of about 2,000 people, only about 31% of buyers and sellers tried to negotiate their agent's fee. About 64% of the people who asked got it lowered. Use these as starting points, and only say what's true for you.</p>
   <div class="scripts" id="scList"></div>
  </div>
 </section>
@@ -203,6 +217,8 @@ ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
 footer{padding:28px max(5vw,16px) 40px;background:var(--bg);border-top:1px solid var(--line)}
 footer p{font-size:14px;color:var(--soft);max-width:90ch}
 </style>
+</main>
+
 <style>
 footer details{margin:10px 0;max-width:90ch}
 footer summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
@@ -225,7 +241,8 @@ footer .copy{font-size:14px}
    <summary>Sources</summary>
    <ul>
     <li>Average commission rates and who pays the buyer's agent: FastExpert agent survey, Sept.–Oct. 2026, reported by <a href="https://www.realestatenews.com/2026/11/30/nearly-9-in-10-sellers-still-paying-buyer-agent-commissions">Real Estate News</a>.</li>
-    <li>Share who negotiated and succeeded: <a href="https://lendingtree.com/home/mortgage/real-estate-survey">LendingTree survey</a>.</li>
+    <li>Share who negotiated and succeeded: <a href="https://lendingtree.com/home/mortgage/real-estate-survey">LendingTree survey</a>, January 2024.</li>
+    <li>Default mortgage rate: close to the national 30-year average of 7.23% in <a href="https://www.freddiemac.com/pmms">Freddie Mac's weekly survey</a>, December 10, 2026.</li>
     <li>Settlement rule changes: <a href="https://finance.yahoo.com/personal-finance/mortgages/article/nar-settlement-182020981.html">Yahoo Finance</a> and <a href="https://theclose.com/nearly-two-years-after-the-nar-settlement-compensation-hasnt-changed-much/">The Close</a>.</li>
     <li>Agent fees and mortgage financing: <a href="https://www.nar.realtor/the-facts/consumer-guide-mortgages-and-financing">NAR consumer guide</a>.</li>
     <li>Oregon disclosed limited agency: <a href="https://www.oregon.gov/rea/newsroom/pages/2026_oren-j/when-one-brokerage-represents-both-sides.aspx">Oregon Real Estate Agency</a>.</li>
