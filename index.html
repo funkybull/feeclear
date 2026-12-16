@@ -87,10 +87,10 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
  <div class="wrap">
   <div>
    <h1>How much will your real estate agents really cost?</h1>
-   <p class="lead">Most buyers and sellers never ask for a lower agent fee. Enter your home price to see what you'd pay, and how much asking could save.</p>
+   <p class="lead">Most people never ask for a lower agent fee. See what you'd pay, and what asking could save.</p>
    <div class="big" id="heroTotal"></div>
    <p class="lead" id="heroLine" style="margin-top:0"></p>
-   <p class="note" style="color:light-dark(#10223a,#bcd6ea)">Estimates only. Default rates are 2026 national averages from a FastExpert survey of 682 agents: 3.01% listing, 2.84% buyer's agent. The $450,000 price is an example, and the 7.25% mortgage rate is close to the national average in December 2026. Your agents' fees may be different.</p>
+   <p class="note" style="color:light-dark(#10223a,#bcd6ea)">Estimates only. Defaults are 2026 national averages (FastExpert survey of 682 agents). Your agents' fees may differ.</p>
   </div>
   <div class="panel" role="form" aria-label="Commission calculator">
    <div class="grid2">
@@ -109,7 +109,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
     <div><span>Buyer pays in cash</span><strong id="oBuyer"></strong></div>
     <div><span>Price minus agent fees</span><strong id="oNet"></strong></div>
    </div>
-   <p class="note" style="margin:8px 0 0">Doesn't include your mortgage payoff, taxes, title, escrow or other closing costs.</p>
+   <p class="note" style="margin:8px 0 0">Agent fees only. Other closing costs are below.</p>
    <div class="save">
     <label for="cut">If each fee were negotiated down by <span id="cutLbl"></span> points</label>
     <input id="cut" type="range" min="0" max="1.5" step="0.25" value="0.5">
@@ -129,7 +129,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
 <section class="band indep" aria-labelledby="indepH">
  <div class="wrap">
   <h2 id="indepH">Do agents pay FeeClear? No, never.</h2>
-  <p>Many agent-matching sites get paid a share of the agent's commission when you hire someone they recommend. FeeClear takes no referral fees and no cut of any deal, so we have no reason to push you toward any agent or any rate.</p>
+  <p>FeeClear takes no referral fees and no cut of any deal, so we have no reason to push you toward any agent or rate.</p>
  </div>
 </section>
 
@@ -163,7 +163,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
 <section class="band costs alt" id="costs" aria-labelledby="costsH">
  <div class="wrap">
   <h2 id="costsH">What else will you pay to buy or sell a home?</h2>
-  <p class="muted">Agent fees aren't the only cost. Here are the other big ones for a <b id="cPrice"></b> home in <span id="cState">Oregon</span>, using typical amounts. Your real numbers will differ, so ask your lender for a Loan Estimate and your escrow company for a quote.</p>
+  <p class="muted">Agent fees aren't the only cost. Here are the other big ones for a <b id="cPrice"></b> home in <span id="cState">Oregon</span>, using typical amounts. Get real quotes from your lender and escrow company.</p>
   <div class="dp"><label for="stSel" style="margin:0">State</label><select id="stSel" style="width:auto"></select><label for="dpPct" style="margin:0">Down payment (%)</label><input id="dpPct" type="number" min="0" max="100" step="1" value="20"></div>
   <p class="note" id="stNote" hidden></p>
   <div class="cgrid">
@@ -171,14 +171,14 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
     <h3>If you're buying</h3>
     <dl>
      <div class="li"><dt>Down payment<small id="cDpNote"></small></dt><dd id="cDp"></dd></div>
-     <div class="li"><dt>Lender or mortgage broker fees<small>Loan setup, often 0.5% to 1% of the loan. We use 1%.</small></dt><dd id="cLend"></dd></div>
+     <div class="li"><dt>Lender or mortgage broker fees<small>Often 0.5% to 1% of the loan. We use 1%.</small></dt><dd id="cLend"></dd></div>
      <div class="li"><dt>Title, escrow and recording<small id="tNote">Oregon average is about 0.66% of the price, not counting lender fees.</small></dt><dd id="cTitle"></dd></div>
-     <div class="li"><dt>Home inspection<small>Usually $350 to $500<span class="orOnly"> in Oregon</span>. Paid before closing.</small></dt><dd id="cInsp"></dd></div>
-     <div class="li"><dt>Appraisal<small>Your lender orders it. Usually about $300 to $425.</small></dt><dd id="cAppr"></dd></div>
+     <div class="li"><dt>Home inspection<small>Usually $350 to $500<span class="orOnly"> in Oregon</span>.</small></dt><dd id="cInsp"></dd></div>
+     <div class="li"><dt>Appraisal<small>Usually $300 to $425.</small></dt><dd id="cAppr"></dd></div>
      <div class="li"><dt>Buyer's agent fee you pay<small>From the calculator above.</small></dt><dd id="cBuyAg"></dd></div>
      <div class="li tot"><dt>Cash you'll need, roughly</dt><dd id="cBuyTot"></dd></div>
     </dl>
-    <p class="note" style="margin-bottom:0">Doesn't include property taxes and insurance your lender may collect up front, or moving costs.</p>
+    <p class="note" style="margin-bottom:0">Not counting prepaid taxes, insurance or moving.</p>
    </div>
    <div class="cbox">
     <h3>If you're selling</h3>
@@ -192,13 +192,13 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
    </div>
   </div>
   <div class="who">
-   <h3>What are earnest money and escrow?</h3>
+   <details><summary><h3 style="display:inline">What are earnest money and escrow?</h3></summary>
    <ul class="muted">
-    <li><b>Earnest money</b> is a deposit you pay when your offer is accepted, often around 3% of the price (about <span id="cEarn"></span> here). It isn't an extra cost: it counts toward your down payment at closing. You can lose it if you back out for a reason your contract doesn't allow.</li>
+    <li><b>Earnest money</b> is a deposit you pay when your offer is accepted, often about 3% of the price (<span id="cEarn"></span> here). It counts toward your down payment, but you can lose it if you back out without a reason your contract allows.</li>
     <li><b>Escrow</b> is a neutral company that holds the money and paperwork until the sale closes.<span class="orOnly"> In Oregon, buyers and sellers usually split its fee.</span></li>
     <li><b>Title insurance</b> protects against ownership problems from the past.<span class="orOnly"> In Oregon, the seller usually pays for the owner's policy and the buyer pays for the lender's policy.</span><span class="xOnly" hidden> Who pays for the owner's policy depends on the state and the contract.</span></li>
     <li><b>A mortgage broker</b> shops lenders for you. Their pay shows up in the loan costs, so compare Loan Estimates from at least three lenders or brokers.</li>
-   </ul>
+   </ul></details>
   </div>
  </div>
 </section>
@@ -206,7 +206,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--or);min-height:32px}
 <section class="band hidden">
  <div class="wrap">
   <h2>Is a fee built into the price really free?</h2>
-  <p class="muted">Not quite. When the seller pays the buyer's agent, some of that cost often ends up in the home price, so the buyer borrows it and pays interest on it. Experts disagree on how much. If you pay your agent directly instead, most loans won't let you add the fee to your mortgage, so you'll usually need it in cash. Ask your lender, since rules can change. Here's the buyer's agent fee on your home both ways, assuming all of it ends up in the price.</p>
+  <p class="muted">Not quite. Part of a seller-paid fee often ends up in the price, so the buyer borrows it and pays interest. Paying your agent directly usually has to be in cash. Here's your buyer's agent fee both ways:</p>
   <div class="rows" id="finRows"></div>
  </div>
 </section>
@@ -223,7 +223,7 @@ ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
 <section class="band alt" id="ask">
  <div class="wrap">
   <h2>What should you ask an agent before you hire them?</h2>
-  <p class="muted">Talk to at least three agents and ask each one the same questions. Their answers show what you're paying for, and the other quotes give you room to negotiate.</p>
+  <p class="muted">Ask at least three agents the same questions. The other quotes give you room to negotiate.</p>
   <div class="cols" id="qCols"></div>
  </div>
 </section>
@@ -237,7 +237,7 @@ ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
 <section class="band" id="scripts">
  <div class="wrap">
   <h2>How do you ask for a lower fee?</h2>
-  <p class="muted">In a January 2024 LendingTree survey of about 2,000 people, only about 31% of buyers and sellers tried to negotiate their agent's fee. About 64% of the people who asked got it lowered. Use these as starting points, and only say what's true for you.</p>
+  <p class="muted">Only about 31% of buyers and sellers try to negotiate, and about 64% of those who ask get a lower fee (LendingTree, 2024).</p>
   <div class="scripts" id="scList"></div>
  </div>
 </section>
@@ -252,7 +252,7 @@ ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
 <section class="band alt" id="sign">
  <div class="wrap">
   <div class="head"><h2 style="margin:0">Ready to sign with an agent? Check these first.</h2><span class="prog" id="ckProg"></span></div>
-  <p class="muted">Buyers working with an agent usually sign a written agreement before touring homes, and sellers sign a listing agreement. Check each item off as you go. Your checks are saved only in this browser.</p>
+  <p class="muted">Check these off before you sign a buyer or listing agreement. Saved only in this browser.</p>
   <ul class="ck" id="ckList"></ul>
  </div>
 </section>
@@ -268,10 +268,10 @@ ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
  <div class="wrap">
   <h2>Who pays the agents now?</h2>
   <div class="steps">
-   <div><b>The old way</b><p>The seller often paid one total fee, commonly 5% to 6%, and the listing agent shared it with the buyer's agent. Offers of pay to the buyer's agent were posted on the MLS.</p></div>
-   <div><b>What changed</b><p>Under NAR's 2024 settlement, starting August 17, 2024, those offers can't appear on NAR-affiliated MLS listings, and buyers working with an NAR member sign a written agreement before touring.</p></div>
-   <div><b>What didn't</b><p>Sellers can still offer to pay the buyer's agent, and most do. About 86% of agents in a fall 2026 FastExpert survey said the seller usually pays.</p></div>
-   <div><b>What that means for you</b><p>Commission rates aren't set by law and can be negotiated. Who pays the buyer's agent is part of the deal, so get it in writing.</p></div>
+   <div><b>The old way</b><p>The seller paid one fee, commonly 5% to 6%, shared with the buyer's agent through the MLS.</p></div>
+   <div><b>What changed</b><p>Since August 2024, those offers can't go on NAR-affiliated MLS listings, and buyers sign an agreement before touring.</p></div>
+   <div><b>What didn't</b><p>Sellers can still pay the buyer's agent, and about 86% usually do (FastExpert, 2026).</p></div>
+   <div><b>What that means for you</b><p>Rates aren't set by law. Negotiate, and get who pays in writing.</p></div>
   </div>
  </div>
 </section>
@@ -286,8 +286,8 @@ ol.q{padding-left:1.3em;margin:0}ol.q li{margin:0 0 10px;padding-left:4px}
 <section class="band rates" id="rates">
  <div class="wrap">
   <h2>How does Oregon compare to other states?</h2>
-  <p class="muted">Average total commission (listing plus buyer's agent) in states with at least 10 agent responses. Source: FastExpert agent survey, Sept.–Oct. 2026, via Real Estate News. Oregon's 5.40% is below the national average of about 5.84%.</p>
-  <p class="muted">FeeClear started in Eugene. The agent fee calculator works in any state. Closing costs are most detailed for Oregon, from Eugene and Springfield to Portland, Salem and Bend, and are rougher estimates elsewhere.</p>
+  <p class="muted">Average total commission, listing plus buyer's agent (FastExpert agent survey, fall 2026). Oregon's 5.40% is below the 5.84% national average.</p>
+  <p class="muted">FeeClear started in Eugene. The fee calculator works in any state; closing costs are most detailed for Oregon.</p>
   <div class="rows" id="stRows"></div>
  </div>
 </section>
@@ -306,7 +306,7 @@ footer .copy{font-size:14px}
 </style>
 <footer>
  <div class="wrap">
-  <p><b style="color:var(--ink)">FeeClear</b> is a free general education tool. It is not legal, financial, tax or real estate advice. FeeClear is not a real estate brokerage, doesn't represent buyers or sellers, doesn't recommend or refer agents, and isn't affiliated with the National Association of Realtors, any MLS or any brokerage. Every result is an estimate based on the numbers you enter. Before you sign an agreement or make a decision, check with a licensed real estate broker, a lender or an attorney.</p>
+  <p><b style="color:var(--ink)">FeeClear</b> is a free education tool, not legal, financial, tax or real estate advice. It isn't a brokerage, doesn't refer agents, and isn't affiliated with NAR, any MLS or any brokerage. Results are estimates; check with a licensed broker, lender or attorney before you sign.</p>
   <details>
    <summary>Terms of use</summary>
    <p>By using this site you agree that it is provided "as is" for general information, without any warranty that it is accurate, complete or current. Laws, lending rules and market rates change, and figures here may be out of date. You're responsible for your own decisions. To the fullest extent the law allows, FeeClear and its owner aren't liable for any loss that comes from using or relying on this site. Using this site doesn't create any agent, broker, attorney or advisor relationship.</p>
@@ -333,7 +333,7 @@ footer .copy{font-size:14px}
    </ul>
   </details>
   <p>Questions or corrections: <a href="mailto:hello@getfeeclear.com">hello@getfeeclear.com</a></p>
-  <p>Last updated December 15, 2026.</p>
+  <p>Last updated December 16, 2026.</p>
  </div>
 </footer>
 
@@ -371,7 +371,7 @@ function calc(){
  $('oSaveSplit').textContent=`(listing ${usd(sL)} + buyer's agent ${usd(sB)})`;
  $('finNote').textContent=buyerPays>0?`Most loan programs currently don't let buyers finance an agent fee into the mortgage, so you may need about ${usd(buyerPays)} in cash at closing on top of your down payment. Confirm with your lender.`:`In this scenario the seller covers the buyer's agent. Most loan programs currently don't let buyers finance that fee themselves.`;
  const fin=total30(ba,r),max=Math.max(fin,ba)||1;
- $('finRows').innerHTML=[['Paid in cash',ba,''],[`In the price, 30 yrs at ${r}%`,fin,'o']].map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill ${c}" style="width:${v/max*100}%"></div></div><b>${usd(v)}</b></div>`).join('');
+ $('finRows').innerHTML=[['Paid in cash',ba,''],[`Financed, 30 yrs`,fin,'o']].map(([l,v,c])=>`<div class="row"><span>${l}</span><div class="track"><div class="fill ${c}" style="width:${v/max*100}%"></div></div><b>${usd(v)}</b></div>`).join('');
  const dp=Math.min(Math.max(num($('dpPct').value),0),100)/100,dpA=p*dp,loan=p-dpA;
  const sd=SD[stc],isOR=stc==='OR',sp=isOR?2.4:2.3+sd[2];
  const lend=loan*0.01,title=p*sd[1]/100,insp=450,appr=360;
@@ -393,7 +393,7 @@ $('stSel').addEventListener('change',()=>{stc=$('stSel').value;try{const u=new U
 $('price').addEventListener('blur',()=>{$('price').value=num($('price').value).toLocaleString('en-US')});
 $('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b){who=b.dataset.v;calc()}});
 
-const Q={'For sellers (listing agent)':['What is your fee, and is any part of it negotiable?','Does your fee include paying a buyer\'s agent, or is that separate?','If the buyer has no agent, does your fee go down?','Which comparable sales support the price you suggest?','What will you do to market my home, specifically?','How long is the listing agreement, and how do I cancel it?','How often will I hear from you, and how?'],'For buyers (buyer\'s agent)':['What is your fee, as a percent or a flat amount?','If the seller offers less than your fee, who pays the difference?','If the seller offers more, do I get the extra back?','Can you take a smaller fee if I do some of the work myself?','How long does our agreement last, and how do I end it?','Does the agreement cover one home, an area, or every home I see?','Will you show me homes that don\'t offer to pay you?']};
+const Q={'For sellers (listing agent)':['What is your fee, and is any part of it negotiable?','Does your fee include paying a buyer\'s agent, or is that separate?','If the buyer has no agent, does your fee go down?','What will you do to market my home, specifically?','How long is the listing agreement, and how do I cancel it?'],'For buyers (buyer\'s agent)':['What is your fee, as a percent or a flat amount?','If the seller offers less than your fee, who pays the difference?','If the seller offers more, do I get the extra back?','How long does our agreement last, and how do I end it?','Does the agreement cover one home, an area, or every home I see?']};
 $('qCols').innerHTML=Object.entries(Q).map(([h,qs],i)=>`<div><div class="head"><h3 style="margin:0">${h}</h3><button class="copy" data-i="${i}">Copy list</button></div><ol class="q">${qs.map(q=>`<li>${q}</li>`).join('')}</ol></div>`).join('');
 const copy=(btn,text)=>{const done=()=>{const t=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=t,1500)};try{navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Select and copy the text'})}catch(e){btn.textContent='Select and copy the text'}};
 $('qCols').addEventListener('click',e=>{const b=e.target.closest('.copy');if(b){const [h,qs]=Object.entries(Q)[b.dataset.i];copy(b,h+'\n'+qs.map((q,j)=>`${j+1}. ${q}`).join('\n'))}});
@@ -402,7 +402,7 @@ const S=[['Asking for a lower rate','"I\'m comparing a few agents, and I like ho
 $('scList').innerHTML=S.map(([h,t],i)=>`<div class="sc"><h3>${h}</h3><blockquote>${t}</blockquote><button class="copy" data-i="${i}">Copy script</button></div>`).join('');
 $('scList').addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)copy(b,S[b.dataset.i][1].replace(/"/g,''))});
 
-const C=['The fee is written as an exact percent or dollar amount','It says who pays the buyer\'s agent, and how much','You know what happens if the seller pays less than the agreed fee','The end date is clear, and it isn\'t longer than you want','You know how to cancel, and whether a fee applies if you do','It lists the services the agent will provide','You know whether the agent or brokerage might represent both sides. In Oregon this is called disclosed limited agency and needs a separate written agreement','You compared it against at least two other agents','You asked for a lower fee or a cap at least once','A licensed professional answered any questions before you signed'];
+const C=['The fee is written as an exact percent or dollar amount','It says who pays the buyer\'s agent, and how much','You know what happens if the seller pays less than the agreed fee','The end date is clear, and it isn\'t longer than you want','You know how to cancel, and whether a fee applies if you do','It lists the services the agent will provide','You know whether the brokerage might represent both sides (in Oregon, disclosed limited agency)','You compared it against at least two other agents','You asked for a lower fee or a cap at least once','A licensed professional answered any questions before you signed'];
 const ck=saved.ck||{};
 const drawCk=()=>{$('ckList').innerHTML=C.map((t,i)=>`<li><label><input type="checkbox" id="ck${i}" ${ck[i]?'checked':''}><span>${t}</span></label></li>`).join('');prog()};
 const prog=()=>{$('ckProg').textContent=`${Object.values(ck).filter(Boolean).length} of ${C.length} done`};
